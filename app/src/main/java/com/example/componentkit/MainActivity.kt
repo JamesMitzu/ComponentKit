@@ -4,15 +4,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import com.example.componentkit.ui.theme.AppTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,7 +18,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            AppTheme {
+            var useDynamic by rememberSaveable { mutableStateOf(true) }
+            AppTheme(dynamicColor = useDynamic) {
                 Surface {
                     Text(
                         "Component Kit",
@@ -29,27 +28,6 @@ class MainActivity : ComponentActivity() {
                     )
                 }
             }
-        }
-    }
-}
-
-// PART A - Previews, ayon sa instructions: Light at Dark
-@Preview(name = "Light Mode", showBackground = true)
-@Composable
-fun AppThemeLightPreview() {
-    AppTheme(darkTheme = false) {
-        Surface(color = MaterialTheme.colorScheme.background) {
-            Text(text = "Light Preview - Part A", style = MaterialTheme.typography.bodyLarge)
-        }
-    }
-}
-
-@Preview(name = "Dark Mode", showBackground = true, uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES)
-@Composable
-fun AppThemeDarkPreview() {
-    AppTheme(darkTheme = true) {
-        Surface(color = MaterialTheme.colorScheme.background) {
-            Text(text = "Dark Preview - Part A", style = MaterialTheme.typography.bodyLarge)
         }
     }
 }
