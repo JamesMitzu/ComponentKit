@@ -109,3 +109,25 @@ private fun KitCardExpandedPreview() {
         }
     }
 }
+
+// Extension — KitSearchBar previews — IDAGDAG MO TO SA DULO NG PREVIEWS FILE MO
+
+@ThemePreviews
+@Composable
+private fun KitSearchBarEmptyPreview() {
+    AppTheme(dynamicColor = false) {
+        Surface {
+            KitSearchBar(value = "", onValueChange = {}, modifier = Modifier.padding(16.dp))
+        }
+    }
+}
+
+@ThemePreviews
+@Composable
+private fun KitSearchBarWithTextPreview() {
+    AppTheme(dynamicColor = false) {
+        Surface {
+            KitSearchBar(value = "Juan", onValueChange = {}, modifier = Modifier.padding(16.dp))
+        }
+    }
+}
